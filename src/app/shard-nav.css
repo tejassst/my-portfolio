@@ -1,0 +1,144 @@
+/* ---------- Shard nav: transparent list pinned to the left ---------- */
+.shard-nav {
+  position: fixed;
+  top: 50%;
+  left: 20px;
+  z-index: 60;
+  transform: translateY(-50%);
+  /* Keep the row height in sync with ITEM_HEIGHT in ShardNav.tsx. */
+  --row: 40px;
+}
+.shard-nav ol {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* Faint spine joining the dots, so the list reads as one path. */
+.shard-nav ol::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--row) / 2);
+  bottom: calc(var(--row) / 2);
+  left: 9px;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(255, 201, 1, 0.05), rgba(255, 201, 1, 0.35), rgba(255, 201, 1, 0.05));
+}
+.shard-nav button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--row);
+  padding: 0 10px 0 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: rgba(244, 228, 189, 0.62);
+  font-family: var(--font-medieval), Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 0, 0, 0.75);
+  transition: color 0.25s ease;
+}
+.shard-nav button:hover,
+.shard-nav button.is-active {
+  color: #ffe9a8;
+}
+.shard-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-left: 5px;
+  border-radius: 50%;
+  background: var(--shard);
+  box-shadow: 0 0 6px var(--shard);
+  opacity: 0.55;
+  transition: transform 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease;
+}
+.shard-nav button:hover .shard-dot,
+.shard-nav button.is-active .shard-dot {
+  opacity: 1;
+  transform: scale(1.35);
+  box-shadow: 0 0 10px var(--shard), 0 0 18px var(--shard);
+}
+.shard-label {
+  white-space: nowrap;
+}
+.shard-hint {
+  font-family: var(--font-pirata), Georgia, serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #ffc901;
+  opacity: 0.85;
+}
+/* Ring that glides between dots as the camera walks the hall. */
+.shard-nav-marker {
+  position: absolute;
+  top: calc(var(--row) / 2 - 10px);
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid #ffc901;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(255, 201, 1, 0.6);
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  will-change: transform;
+}
+
+/* Narrow screens: the hero fills the middle, so show dots plus the active label. */
+@media (max-width: 1024px) {
+  .shard-nav {
+    left: 10px;
+  }
+  .shard-nav button:not(.is-active) .shard-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Prev / next shard inside the scroll. */
+.scroll-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(138, 106, 56, 0.35);
+}
+.scroll-pager button {
+  max-width: 48%;
+  padding: 4px 0;
+  font-family: var(--font-medieval), Georgia, serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b4a1e;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.scroll-pager button:hover {
+  color: #3a2a15;
+  text-decoration: underline;
+}
+
+/* Visible keyboard focus on every overlay control. */
+.shard-nav button:focus-visible,
+.scroll-pager button:focus-visible,
+.scroll-close:focus-visible {
+  outline: 2px solid #ffc901;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shard-nav button,
+  .shard-dot,
+  .shard-nav-marker {
+    transition: none;
+  }
+}

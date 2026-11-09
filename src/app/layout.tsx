@@ -1,18 +1,8 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono, Cinzel } from 'next/font/google';
-import "@fontsource/unifrakturcook/700.css";
-import "@fontsource/pirata-one";
+import { Cinzel, UnifrakturCook, Pirata_One } from 'next/font/google';
 import './globals.css';
-
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-});
+import './scroll.css';
+import './shard-nav.css';
 
 // Medieval display font for the project scroll.
 const cinzel = Cinzel({
@@ -21,9 +11,39 @@ const cinzel = Cinzel({
   weight: ['400', '600', '700'],
 });
 
+// Display fonts for the welcome board and footer crest.
+const unifraktur = UnifrakturCook({
+  variable: '--font-fraktur',
+  subsets: ['latin'],
+  weight: '700',
+});
+
+const pirata = Pirata_One({
+  variable: '--font-pirata',
+  subsets: ['latin'],
+  weight: '400',
+});
+
+const description =
+  'Tejas Tyagi is a software engineer and UMBC CS senior building AI agents, embedded systems and full-stack platforms: Orcus (OS control agent), ZenAir (patent-pending breathing device), RushiGo and more.';
+
 export const metadata: Metadata = {
-  title: 'Tejas Tyagi - Portfolio',
-  description: 'Interactive 3D portfolio experience',
+  metadataBase: new URL('https://tejas.orcus.ink'),
+  title: 'Tejas Tyagi · Software Engineer (Agents, Systems & ML)',
+  description,
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: '/',
+    siteName: 'Tejas Tyagi',
+    title: 'Tejas Tyagi · Software Engineer',
+    description,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Tejas Tyagi · Software Engineer',
+    description,
+  },
 };
 
 export default function RootLayout({
@@ -34,7 +54,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${cinzel.variable} h-full antialiased`}
+      className={`${cinzel.variable} ${unifraktur.variable} ${pirata.variable} h-full antialiased`}
     >
       {/* suppressHydrationWarning: browser extensions (e.g. Grammarly) inject
           data-gr-* attributes onto <body> before React hydrates, which would
