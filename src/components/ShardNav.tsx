@@ -63,9 +63,17 @@ export function ShardNav({
   // Faint at the entrance, full once the walk reaches the first shard.
   const markerOpacity = stops.length && at[0] > 0 ? Math.min(1, 0.25 + progress / at[0]) : 0;
 
+  // Nearest stop wins: some shards (UMBC GIS, CBT) sit closer together than
+  // NEAR, and taking the last match would mark the next shard while the
+  // camera is still on this one.
   let active: number | null = null;
+  let nearest = NEAR;
   order.forEach((i, j) => {
-    if (Math.abs(progress - at[j]) < NEAR) active = i;
+    const d = Math.abs(progress - at[j]);
+    if (d < nearest) {
+      nearest = d;
+      active = i;
+    }
   });
 
   const go = (i: number) => {
