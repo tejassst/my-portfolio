@@ -25,7 +25,7 @@ const pirata = Pirata_One({
 });
 
 const description =
-  'Tejas Tyagi is a software engineer and UMBC CS senior building AI agents, embedded systems and full-stack platforms: Orcus (OS control agent), ZenAir (patent-pending breathing device), RushiGo and more.';
+  'Tejas Tyagi is a software engineer and UMBC CS graduate building AI agents, embedded systems, ML research and full-stack platforms: Orcus (OS control agent), ZenAir (patent-pending breathing device), RushiGo and more.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://tejas.orcus.ink'),
